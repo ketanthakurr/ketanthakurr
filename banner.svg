@@ -1,127 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="50%" stop-color="#1F1530"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
-    </linearGradient>
-
-    <linearGradient id="waveA" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.05"/>
-    </linearGradient>
-
-    <linearGradient id="waveB" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.1"/>
-    </linearGradient>
-
-    <linearGradient id="waveC" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5B21B6" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#5B21B6" stop-opacity="0.15"/>
-    </linearGradient>
-
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.5" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <style>
-      @keyframes waveMove1 {
-        0%   { transform: translateX(0); }
-        100% { transform: translateX(-200px); }
-      }
-      @keyframes waveMove2 {
-        0%   { transform: translateX(-200px); }
-        100% { transform: translateX(0); }
-      }
-      @keyframes waveMove3 {
-        0%   { transform: translateX(0); }
-        100% { transform: translateX(-150px); }
-      }
-      @keyframes twinkle {
-        0%, 100% { opacity: 0.3; }
-        50%      { opacity: 1; }
-      }
-      @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50%      { transform: translateY(-4px); }
-      }
-      @keyframes lineGlow {
-        0%, 100% { opacity: 0.3; }
-        50%      { opacity: 0.9; }
-      }
-
-      .w1 { animation: waveMove1 8s linear infinite; }
-      .w2 { animation: waveMove2 12s linear infinite; }
-      .w3 { animation: waveMove3 15s linear infinite; }
-      .star { animation: twinkle 3s ease-in-out infinite; }
-      .name { animation: float 4s ease-in-out infinite; }
-      .divider { animation: lineGlow 2.5s ease-in-out infinite; }
-    </style>
-  </defs>
-
-  <!-- background -->
-  <rect width="1200" height="280" fill="url(#bgGrad)"/>
-
-  <!-- Wave layer 1 (slowest, deepest tint) -->
-  <g class="w3">
-    <path d="M-200,220 C0,200 200,240 400,215 C600,190 800,235 1000,210 C1200,185 1400,225 1600,205 L1600,280 L-200,280 Z" fill="url(#waveC)"/>
-  </g>
-
-  <!-- Wave layer 2 -->
-  <g class="w2">
-    <path d="M-200,200 C100,170 300,225 600,195 C900,165 1100,215 1400,190 L1400,280 L-200,280 Z" fill="url(#waveB)"/>
-  </g>
-
-  <!-- Wave layer 3 (top, fastest) -->
-  <g class="w1">
-    <path d="M-200,175 C150,140 350,200 650,170 C950,140 1150,195 1400,165 L1400,280 L-200,280 Z" fill="url(#waveA)"/>
-  </g>
-
-  <!-- Twinkling stars / particles -->
-  <circle class="star" cx="120" cy="60"  r="2"   fill="#A78BFA" style="animation-delay: 0s"/>
-  <circle class="star" cx="1050" cy="55" r="1.5" fill="#A78BFA" style="animation-delay: 0.6s"/>
-  <circle class="star" cx="980" cy="110" r="1"   fill="#FFFFFF" style="animation-delay: 1.2s"/>
-  <circle class="star" cx="200" cy="45"  r="1"   fill="#FFFFFF" style="animation-delay: 0.3s"/>
-  <circle class="star" cx="1100" cy="170" r="2"  fill="#A78BFA" style="animation-delay: 1.8s"/>
-  <circle class="star" cx="80" cy="190"  r="1.5" fill="#FFFFFF" style="animation-delay: 0.9s"/>
-  <circle class="star" cx="450" cy="50"  r="1.5" fill="#A78BFA" style="animation-delay: 2.1s"/>
-  <circle class="star" cx="850" cy="35"  r="1"   fill="#FFFFFF" style="animation-delay: 1.5s"/>
-  <circle class="star" cx="320" cy="180" r="1"   fill="#A78BFA" style="animation-delay: 0.4s"/>
-  <circle class="star" cx="900" cy="200" r="1.5" fill="#FFFFFF" style="animation-delay: 2.4s"/>
-
-  <!-- Name with subtle float -->
-  <g class="name">
-    <text x="600" y="125"
-          font-family="'JetBrains Mono', 'Courier New', monospace"
-          font-size="72" font-weight="700" fill="#FFFFFF"
-          text-anchor="middle" letter-spacing="-1"
-          filter="url(#glow)">
-      Ketan Thakur
-    </text>
-  </g>
-
-  <!-- Role label -->
-  <text x="600" y="172"
-        font-family="'JetBrains Mono', 'Courier New', monospace"
-        font-size="18" font-weight="600" fill="#A78BFA"
-        text-anchor="middle" letter-spacing="4">
-    FRONTEND DEVELOPER &amp; TEAM LEAD
-  </text>
-
-  <!-- Animated divider -->
-  <line class="divider" x1="500" y1="192" x2="700" y2="192"
-        stroke="#A78BFA" stroke-width="1.5"/>
-
-  <!-- Tagline -->
-  <text x="600" y="222"
-        font-family="'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="15" fill="#C9D1D9"
-        text-anchor="middle" opacity="0.9">
-    Building Onified — Multi-tenant Enterprise SaaS at Scale
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d">
+<title id="t">Ketan Thakur, full stack developer and team lead</title>
+<desc id="d">A MacBook desktop at dusk. The notch opens to show each project in turn: Matrib, chill.notch, Framely, Toolit.</desc>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131A3A"/><stop offset=".45" stop-color="#4B3466"/><stop offset=".72" stop-color="#C65D5B"/><stop offset="1" stop-color="#F6AE5E"/></linearGradient>
+<clipPath id="screen"><rect width="1200" height="500" rx="22"/></clipPath>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.notch{animation:notch 3.2s cubic-bezier(.3,1.25,.5,1) infinite}
+.item{opacity:0;animation:item 12.8s linear infinite}
+.item.first{opacity:1}
+.tile{animation:hop 12.8s ease-out infinite}
+.bar{transform-box:fill-box;transform-origin:center;animation:eq .9s ease-in-out infinite alternate}
+@keyframes notch{0%,100%{x:490px;width:220px;height:80px}16%,84%{x:270px;width:660px;height:150px}}
+@keyframes item{0%,3.5%{opacity:0}6%,19.7%{opacity:1}21.7%,100%{opacity:0}}
+@keyframes hop{0%{transform:translateY(0)}3.5%{transform:translateY(-20px)}7%{transform:translateY(0)}9.5%{transform:translateY(-8px)}12%,100%{transform:translateY(0)}}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.notch,.item,.tile,.bar{animation:none}}
+</style>
+<g clip-path="url(#screen)">
+<rect width="1200" height="500" fill="url(#sky)"/>
+<circle cx="1010" cy="300" r="58" fill="#FFD9A0"/>
+<path d="M0 340L140 282L260 322L420 250L560 318L720 270L880 332L1040 262L1200 318V500H0Z" fill="#7A3F63"/>
+<path d="M0 388L180 330L330 378L520 312L700 384L900 326L1060 378L1200 338V500H0Z" fill="#4A2B54"/>
+<path d="M0 436L210 384L430 430L640 378L860 434L1050 388L1200 424V500H0Z" fill="#241B3B"/>
+<rect width="1200" height="42" fill="#0B0F22" opacity=".45"/>
+<text x="28" y="28" font-size="19" font-weight="700" fill="#fff">Ketan Thakur</text>
+<text x="1172" y="28" font-size="19" font-weight="500" fill="#fff" text-anchor="end">Gurugram, India</text>
+<text x="600" y="246" font-size="92" font-weight="800" letter-spacing="-2.5" fill="#fff" text-anchor="middle">Ketan Thakur</text>
+<text x="600" y="294" font-size="29" font-weight="500" fill="#FFE9D2" text-anchor="middle">Full stack developer and team lead</text>
+<rect class="notch" x="270" y="-38" width="660" height="150" rx="30" fill="#000"/>
+<g class="item first"><rect x="300" y="28" width="62" height="62" rx="15" fill="#FF6B6B"/><text x="331" y="69" font-size="27" font-weight="800" fill="#10131F" text-anchor="middle">M</text><text x="384" y="55" font-size="28" font-weight="700" fill="#fff">Matrib</text><text x="384" y="84" font-size="21" fill="#B9BED0">Expo · Next.js · Bun · MongoDB</text><rect class="bar" x="848" y="42" width="6" height="34" rx="3" fill="#FF6B6B" style="animation-delay:-0.1s"/><rect class="bar" x="859" y="42" width="6" height="34" rx="3" fill="#FF6B6B" style="animation-delay:-0.55s"/><rect class="bar" x="870" y="42" width="6" height="34" rx="3" fill="#FF6B6B" style="animation-delay:-0.3s"/><rect class="bar" x="881" y="42" width="6" height="34" rx="3" fill="#FF6B6B" style="animation-delay:-0.8s"/><rect class="bar" x="892" y="42" width="6" height="34" rx="3" fill="#FF6B6B" style="animation-delay:-0.45s"/></g>
+<g class="item" style="animation-delay:-9.6s"><rect x="300" y="28" width="62" height="62" rx="15" fill="#8BE0B4"/><text x="331" y="69" font-size="27" font-weight="800" fill="#10131F" text-anchor="middle">c.</text><text x="384" y="55" font-size="28" font-weight="700" fill="#fff">chill.notch</text><text x="384" y="84" font-size="21" fill="#B9BED0">Swift 6 · SwiftUI · CoreAudio</text><rect class="bar" x="848" y="42" width="6" height="34" rx="3" fill="#8BE0B4" style="animation-delay:-0.1s"/><rect class="bar" x="859" y="42" width="6" height="34" rx="3" fill="#8BE0B4" style="animation-delay:-0.55s"/><rect class="bar" x="870" y="42" width="6" height="34" rx="3" fill="#8BE0B4" style="animation-delay:-0.3s"/><rect class="bar" x="881" y="42" width="6" height="34" rx="3" fill="#8BE0B4" style="animation-delay:-0.8s"/><rect class="bar" x="892" y="42" width="6" height="34" rx="3" fill="#8BE0B4" style="animation-delay:-0.45s"/></g>
+<g class="item" style="animation-delay:-6.4s"><rect x="300" y="28" width="62" height="62" rx="15" fill="#6EC6FF"/><text x="331" y="69" font-size="27" font-weight="800" fill="#10131F" text-anchor="middle">Fr</text><text x="384" y="55" font-size="28" font-weight="700" fill="#fff">Framely</text><text x="384" y="84" font-size="21" fill="#B9BED0">SwiftUI · WidgetKit · StoreKit 2</text><rect class="bar" x="848" y="42" width="6" height="34" rx="3" fill="#6EC6FF" style="animation-delay:-0.1s"/><rect class="bar" x="859" y="42" width="6" height="34" rx="3" fill="#6EC6FF" style="animation-delay:-0.55s"/><rect class="bar" x="870" y="42" width="6" height="34" rx="3" fill="#6EC6FF" style="animation-delay:-0.3s"/><rect class="bar" x="881" y="42" width="6" height="34" rx="3" fill="#6EC6FF" style="animation-delay:-0.8s"/><rect class="bar" x="892" y="42" width="6" height="34" rx="3" fill="#6EC6FF" style="animation-delay:-0.45s"/></g>
+<g class="item" style="animation-delay:-3.2s"><rect x="300" y="28" width="62" height="62" rx="15" fill="#9DB4FF"/><text x="331" y="69" font-size="27" font-weight="800" fill="#10131F" text-anchor="middle">T</text><text x="384" y="55" font-size="28" font-weight="700" fill="#fff">Toolit</text><text x="384" y="84" font-size="21" fill="#B9BED0">React · FastAPI · LangGraph</text><rect class="bar" x="848" y="42" width="6" height="34" rx="3" fill="#9DB4FF" style="animation-delay:-0.1s"/><rect class="bar" x="859" y="42" width="6" height="34" rx="3" fill="#9DB4FF" style="animation-delay:-0.55s"/><rect class="bar" x="870" y="42" width="6" height="34" rx="3" fill="#9DB4FF" style="animation-delay:-0.3s"/><rect class="bar" x="881" y="42" width="6" height="34" rx="3" fill="#9DB4FF" style="animation-delay:-0.8s"/><rect class="bar" x="892" y="42" width="6" height="34" rx="3" fill="#9DB4FF" style="animation-delay:-0.45s"/></g>
+<rect x="455" y="402" width="290" height="84" rx="24" fill="#fff" opacity=".2"/>
+<g class="tile"><rect x="471" y="417" width="54" height="54" rx="13" fill="#FF6B6B"/><text x="498" y="452" font-size="23" font-weight="800" fill="#10131F" text-anchor="middle">M</text></g>
+<g class="tile" style="animation-delay:-9.6s"><rect x="539" y="417" width="54" height="54" rx="13" fill="#8BE0B4"/><text x="566" y="452" font-size="23" font-weight="800" fill="#10131F" text-anchor="middle">c.</text></g>
+<g class="tile" style="animation-delay:-6.4s"><rect x="607" y="417" width="54" height="54" rx="13" fill="#6EC6FF"/><text x="634" y="452" font-size="23" font-weight="800" fill="#10131F" text-anchor="middle">Fr</text></g>
+<g class="tile" style="animation-delay:-3.2s"><rect x="675" y="417" width="54" height="54" rx="13" fill="#9DB4FF"/><text x="702" y="452" font-size="23" font-weight="800" fill="#10131F" text-anchor="middle">T</text></g>
+</g>
 </svg>
